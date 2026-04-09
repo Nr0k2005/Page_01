@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="myhello">Hello</div>
+    <input id="firstname" name="first" value="test">
+
+    <div>
+        <input type="checkbox" name="interest" value="sports">Sports
+        <input type="checkbox" name="interest" value="music">Music
+        <input type="checkbox" name="interest" value="movies">Movies
+    </div>
+
+    <div>
+        <button onclick="buttonClick()">Click Me !!</button>
+    </div>
+
+    <div>
+        <button id="submit_btn">Submit</button>
+    </div>
+
+    <div id = "hello">Hello
+        <span style="display:none ;">My name</span>
+    </div>
+
+    <div id="mycontent"></div>
+
+    <a id = "thislink" href="https://google.com" target="_blank">Visit Google</a>
+
+    <div>
+        <h1>My Interest</h1>
+        <div id="newContent">
+                <!-- New content will be added here -->
+        </div>
+    </div>
+
+    <div>
+        <input type="checkbox" name="interest" value="sports">Sports
+        <input type="checkbox" name="interest" value="music">Music
+        <input type="checkbox" name="interest" value="movies">Movies
+    </div>
+    <button onclick="submitInterest()">Submit Interest</button>
+
+    <!-- JavaScript -->
+    <script>
+        
+        console.log("Hello World!!")
+
+        // Select the element from input tag
+        firstname = document.getElementById("firstname")
+        console.log(document.getElementById("firstname").value)
+        console.log(document.querySelector("#firstname").value)
+        console.log(document.querySelector("input[name='first']").value)
+
+        // Select the element from input tag (checkbox)
+        let hobby = document.querySelectorAll("input[name = 'interest']")
+        console.log(hobby.length)
+        for (let i = 0; i < hobby.length; i++) {
+            console.log(hobby[i].value)
+        }
+
+        // Function to handle button click event
+        function buttonClick() {
+            console.log("Button Clicked!!")
+        }
+        let submitBtn = document.getElementById("submit_btn")
+        submitBtn.addEventListener("click", submitForm)
+        function submitForm() {
+            console.log("Form Submitted!!")
+
+            submitBtn.setAttribute("disabled", "true")
+        }
+        function submitInterest(){
+            let interest = document.querySelectorAll("input[name = 'interest']")
+            let contenthtml = '<ul>';
+            
+            
+            for (let i = 0; i < interest.length; i++) {
+                if (interest[i].checked) {
+                    console.log(interest[i].value)
+                    contenthtml += '<li>'+interest[i].value+'</li>';
+                }
+            }
+            contenthtml += '</ul>';
+            document.getElementById("newContent").innerHTML = contenthtml;
+        }
+
+        // Printing the content of the div with id "hello"
+        const name = document.getElementById("hello")
+        console.log(name)
+        console.log(name.textContent)
+        console.log(name.innerText)
+        console.log(name.innerHTML)
+
+        //
+        let myhtml = '<ul>';
+            myhtml += '<li>'+firstname.value + name.innerText+'</li>';
+        myhtml += '</ul>';
+
+        console.log(document.getElementById("mycontent").innerHTML = myhtml)
+        document.getElementById("mycontent").innerHTML = myhtml
+
+        let setCss = document.getElementById("myhello")
+        setCss.style.color = "red"
+        setCss.style.backgroundColor ="yellow"
+        setCss.style.fontFamily = "Impact"
+        setCss.style.fontSize = "30px"
+        
+        let link = document.getElementById("thislink")
+        console.log(link.getAttribute("href"))
+        link.setAttribute("href", "https://www.youtube.com")
+
+            
+    </script>
+
+</body>
+</html>
